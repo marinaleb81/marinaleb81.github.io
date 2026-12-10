@@ -1,0 +1,15 @@
+---
+import { homeCopy, homePaths, otherLocale, type Locale } from '../i18n/site';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const alternate = otherLocale(locale);
+---
+<nav aria-label={homeCopy[locale].languageNav}>
+  <a href={homePaths[alternate]} lang={alternate} hreflang={alternate}>
+    {homeCopy[locale].switchTo}
+  </a>
+</nav>

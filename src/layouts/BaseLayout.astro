@@ -1,0 +1,39 @@
+---
+import LanguageSwitch from '../components/LanguageSwitch.astro';
+import { homeCopy, homePaths, type Locale } from '../i18n/site';
+import '../styles/base.css';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = homeCopy[locale];
+const canonical = new URL(homePaths[locale], Astro.site);
+const alternatePaths = Object.entries(homePaths);
+---
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={copy.description} />
+    <title>{copy.name} | {copy.heading}</title>
+    <link rel="canonical" href={canonical} />
+    {alternatePaths.map(([language, pathname]) => (
+      <link rel="alternate" hreflang={language} href={new URL(pathname, Astro.site)} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={new URL(homePaths.en, Astro.site)} />
+  </head>
+  <body>
+    <a class="skip" href="#content">{copy.skip}</a>
+    <div class="shell">
+      <header class="site-header">
+        <LanguageSwitch locale={locale} />
+      </header>
+      <main id="content" tabindex="-1">
+        <slot />
+      </main>
+    </div>
+  </body>
+</html>
