@@ -1,0 +1,29 @@
+# Dependencies and generated output
+node_modules/
+dist/
+.astro/
+coverage/
+playwright-report/
+test-results/
+*.log
+# Local config and editor/OS metadata
+.env
+.env.*
+!.env.example
+*.local
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+# Never store source material in this repository
+private/
+_private/
+drafts/
+evidence/
+source-materials/
+*.pem
+*.key
+*.p12
+*.pfx
+.agents/
+.codex/
